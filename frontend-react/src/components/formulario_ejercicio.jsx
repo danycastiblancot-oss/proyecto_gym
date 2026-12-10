@@ -1,4 +1,4 @@
-// src/components/formulario_ejercicio.jsx
+// post y put de ejercicios
 import { useEffect, useState } from "react";
 
 const ESTADO_INICIAL = {
@@ -46,80 +46,99 @@ export default function FormularioEjercicio({
   };
 
   return (
-    <section className="tarjeta-formulario">
-      <h2>
-        {ejercicioEnEdicion
-          ? `Editar Ejercicio #${ejercicioEnEdicion.id_ejercicio} (PUT)`
-          : "Nuevo Ejercicio (POST)"}
-      </h2>
+    <section>
+      <div className="gym-panel-header">
+        <h2 className="gym-panel-title">
+          {ejercicioEnEdicion
+            ? `Editar Ejercicio #${ejercicioEnEdicion.id_ejercicio} (PUT)`
+            : "Nuevo Ejercicio (POST)"}
+        </h2>
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <div className="grid-formulario">
-          <div className="campo-formulario">
-            <label htmlFor="nombre_ejercicio">Nombre del ejercicio</label>
-            <input
-              id="nombre_ejercicio"
-              name="nombre_ejercicio"
-              type="text"
-              placeholder="Ej. Sentadilla libre"
-              value={form.nombre_ejercicio}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="campo-formulario">
-            <label htmlFor="grupo_muscular">Grupo muscular</label>
-            <input
-              id="grupo_muscular"
-              name="grupo_muscular"
-              type="text"
-              placeholder="Ej. Pierna / Cuádriceps"
-              value={form.grupo_muscular}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="campo-formulario">
-            <label htmlFor="tipo_ejercicio">Tipo de ejercicio</label>
-            <input
-              id="tipo_ejercicio"
-              name="tipo_ejercicio"
-              type="text"
-              placeholder="Ej. Fuerza / Compuesto"
-              value={form.tipo_ejercicio}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="campo-formulario campo-completo">
-            <label htmlFor="descripcion_tecnica">Descripción técnica</label>
-            <textarea
-              id="descripcion_tecnica"
-              name="descripcion_tecnica"
-              placeholder="Describe la postura, ejecución y respiración..."
-              value={form.descripcion_tecnica}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="campo-formulario campo-completo">
-            <label htmlFor="observaciones">Observaciones</label>
-            <textarea
-              id="observaciones"
-              name="observaciones"
-              placeholder="Notas adicionales o precauciones..."
-              value={form.observaciones}
-              onChange={handleChange}
-            />
-          </div>
+      <form className="gym-form" onSubmit={handleSubmit}>
+        <div className="gym-field">
+          <label className="gym-label" htmlFor="nombre_ejercicio">
+            Nombre del ejercicio
+          </label>
+          <input
+            id="nombre_ejercicio"
+            name="nombre_ejercicio"
+            type="text"
+            className="gym-input"
+            placeholder="Ej. Sentadilla libre"
+            value={form.nombre_ejercicio}
+            onChange={handleChange}
+            required
+          />
         </div>
 
-        <div className="acciones-formulario">
-          <button type="submit" className="btn-primario" disabled={enviando}>
+        <div className="gym-field">
+          <label className="gym-label" htmlFor="grupo_muscular">
+            Grupo muscular
+          </label>
+          <input
+            id="grupo_muscular"
+            name="grupo_muscular"
+            type="text"
+            className="gym-input"
+            placeholder="Ej. Pierna / Cuádriceps"
+            value={form.grupo_muscular}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="gym-field">
+          <label className="gym-label" htmlFor="tipo_ejercicio">
+            Tipo de ejercicio
+          </label>
+          <input
+            id="tipo_ejercicio"
+            name="tipo_ejercicio"
+            type="text"
+            className="gym-input"
+            placeholder="Ej. Fuerza / Compuesto"
+            value={form.tipo_ejercicio}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="gym-field">
+          <label className="gym-label" htmlFor="descripcion_tecnica">
+            Descripción técnica
+          </label>
+          <textarea
+            id="descripcion_tecnica"
+            name="descripcion_tecnica"
+            className="gym-textarea"
+            placeholder="Describe la postura, ejecución y respiración..."
+            value={form.descripcion_tecnica}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="gym-field">
+          <label className="gym-label" htmlFor="observaciones">
+            Observaciones
+          </label>
+          <textarea
+            id="observaciones"
+            name="observaciones"
+            className="gym-textarea"
+            placeholder="Notas adicionales o precauciones..."
+            value={form.observaciones}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="gym-card-actions">
+          <button
+            type="submit"
+            className="gym-btn gym-btn--gold gym-btn--sm"
+            disabled={enviando}
+          >
             {enviando
               ? "Guardando..."
               : ejercicioEnEdicion
@@ -130,7 +149,7 @@ export default function FormularioEjercicio({
           {ejercicioEnEdicion && (
             <button
               type="button"
-              className="btn-secundario"
+              className="gym-btn gym-btn--ghost gym-btn--sm"
               onClick={onCancelarEdicion}
               disabled={enviando}
             >

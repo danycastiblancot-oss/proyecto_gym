@@ -1,0 +1,67 @@
+/* src/styles/luxury-tokens.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Fondos de prestigio: Negro Obsidiana y Pizarra Ejecutiva */
+  --bg-canvas: #07090e;
+  --bg-surface: #0f131c;
+  --bg-surface-hover: #151b27;
+  --bg-elevated: #18202e;
+  --bg-input: #0a0d14;
+
+  /* Tipografía de alto contraste */
+  --text-primary: #f8fafc;
+  --text-secondary: #a1acbe;
+  --text-muted: #647187;
+
+  /* Acento de Prestigio: Oro Champán & Bronce Atlético */
+  --gold-primary: #d4af37;
+  --gold-light: #ebd078;
+  --gold-dark: #a68523;
+  --gold-soft: rgba(212, 175, 55, 0.12);
+  --gold-border: rgba(212, 175, 55, 0.32);
+
+  /* Estados semánticos sobrios */
+  --status-emerald: #10b981;
+  --status-emerald-soft: rgba(16, 185, 129, 0.12);
+  --status-crimson: #e11d48;
+  --status-crimson-soft: rgba(225, 29, 72, 0.12);
+
+  /* Líneas y elevación */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.11);
+  --shadow-executive: 0 20px 45px rgba(0, 0, 0, 0.55);
+  --shadow-gold-glow: 0 8px 24px rgba(212, 175, 55, 0.18);
+
+  /* Geometría y movimiento */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --font-display: 'Montserrat', 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 280ms var(--ease-luxury);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.11), transparent),
+    radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.05), transparent 45%),
+    var(--bg-canvas);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
