@@ -1,3 +1,4 @@
+#como responde djamgp em json
 from rest_framework import serializers
 from .models import (
     Ejercicio

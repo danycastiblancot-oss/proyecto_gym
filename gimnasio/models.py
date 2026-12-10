@@ -13,7 +13,7 @@ class Rutina(models.Model):
     descripcion = models.TextField(verbose_name="Descripción detallada")
     nivel = models.CharField(max_length=20, choices=NIVEL_CHOICES, default='PRINCIPIANTE', verbose_name="Nivel")
     creado_en = models.DateTimeField(auto_now_add=True, verbose_name="Fecha de creación")
-
+    fecha_fin = models.DateField(null=True, blank=True, verbose_name="Fecha de finalización")
     def __str__(self):
         return f"{self.nombre} ({self.nivel})"
 
