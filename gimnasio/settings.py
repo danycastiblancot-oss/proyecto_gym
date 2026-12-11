@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     'gimnasioapp',
     'maquina',
+    "corsheaders",
 ]
 # proyecto_gimnasio/settings.py
 
@@ -54,9 +55,19 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+<<<<<<< HEAD
     
     
     
+=======
+    "corsheaders.middleware.CorsMiddleware",
+
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+>>>>>>> 0089c57 (Actualizacion local en settings, views y requirements)
 ]
 
 

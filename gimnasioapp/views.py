@@ -6,6 +6,7 @@ from .models import Usuario
 from .models import (
     Usuario, 
     Ejercicio 
+
 )
 from .serializers import (
     EjercicioSerializer, 
